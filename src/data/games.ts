@@ -159,7 +159,7 @@ export const GAMES: Game[] = [
     title: "The Last of Us Part 1",
     cover: 'https://howlongtobeat.com/games/109104_The_Last_of_Us_Part_I.jpg?width=250',
     releaseDate: '2013-06-14',
-    status: 'jogando',
+    status: 'finalizado',
     hoursPlayed: 11,
     playMinutes: 28,
     playSeconds: 32,
