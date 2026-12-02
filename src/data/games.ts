@@ -75,15 +75,26 @@
 //                             → deixe como [] (vazio) se não quiser mostrar
 //                             → "url" é o link da loja — bote "" se ainda não
 //                               tiver e preencha depois
-//  playedOn      lista     EM QUAIS VIDEOGAMES você jogou (texto livre). Ex:
-//                             ["PS4", "PC", "PS2", "SNES", "3DS"]
+//  playedOn      lista     PLATAFORMA (videogame) em que você jogou. Ex:
+//                             ["PC"], ["PS2"], ["SNES", "PS1"]
+//                             → aparece "Plataforma: PC" no card, com a cor do
+//                               console (PC azul-claro, PS2 azul, Xbox verde…)
 //                             → pode botar qualquer console: PS1, PS2, PS3, PS4,
 //                               PS5, Xbox 360, SNES, Mega Drive, 3DS, Switch, PC…
 //                             → deixe como [] (vazio) se não quiser mostrar
+//  playedOnStores lista     ONDE você jogou (loja/plataforma de jogos). Ex:
+//                             ["Steam"], ["Epic Games"], ["GOG"]
+//                             → aparece "Jogando: Steam" no card, embaixo da
+//                               plataforma. Steam, Xbox, PlayStation e Nintendo
+//                               ganham o logo; outras lojas, um ícone genérico
+//                             → deixe sem o campo (ou []) para não mostrar
 //  recomendadoPor texto     QUEM recomendou o jogo (opcional). Ex: "Eu",
 //                             "@viewername", "Felipe", etc.
 //                             → se você mesmo escolheu, bote "Eu"
 //                             → deixe sem o campo (ou string vazia) para esconder
+//  isBrazilian   verdadeiro  botar "true" se o jogo for de estúdio brasileiro.
+//                             → aparece um selo "Brasileiro" no card
+//                             → deixe sem o campo (ou "false") para não mostrar
 // ============================================================================
 
 export type GameStatus = 'jogando' | 'jogaremos' | 'finalizado' | 'visitado' | 'estocado' | 'adiado';
@@ -127,8 +138,10 @@ export interface Game {
   topRank?: number;
   platforms: PlatformLink[];
   playedOn: string[];
+  playedOnStores?: string[];
   recomendadoPor?: string;
   isDemo?: boolean;
+  isBrazilian?: boolean;
 }
 
 //  ╔═════════════════════════════════════════════════════════════════════╗
@@ -136,6 +149,26 @@ export interface Game {
 //  ╚═════════════════════════════════════════════════════════════════════╝
 
 export const GAMES: Game[] = [
+  /*{
+    id: '',
+    title: "",
+    cover: '',
+    releaseDate: '',
+    status: '',
+    hoursPlayed: ,
+    playMinutes: ,
+    howLongToBeat: ,
+    studio: "Lionhead Studios, Big Blue Box, Robosoft",
+    genres: ["Ação", "Aventura", "RPG", "Estratégia"],
+    startDate: '2026-08-15',
+    endDate: '2026-08-20',
+    rating: 15,
+    difficulty: 'muito-dificil',
+    platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
+    playedOn: ["PC"],
+    playedOnStores: ["Steam"],
+    recomendadoPor: "felis",
+  }, */
   {
     id: 'the-legend-of-zelda-ocarina-of-time',
     title: "The Legend of Zelda: Ocarina of Time (1998)",
@@ -152,6 +185,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [],
     playedOn: ["N64"],
+    playedOnStores: [],
     recomendadoPor: "felis",
   },
   {
@@ -172,6 +206,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/1888930/'}, {name: 'PlayStation', icon: 'playstation', url: 'https://store.playstation.com/pt-br/product/UP9000-PPSA03396_00-THELASTOFUSPART1'}],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -191,6 +226,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/113200/The_Binding_of_Isaac/' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -210,6 +246,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/8190/Just_Cause_2/' }, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/just-cause-2/c2sfhtw47d94' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -228,6 +265,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/219740/Dont_Starve/' }, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/dont-starve-giant-edition/C0XBNVR137DZ' }, {name: "PlayStation", icon: "playstation", url: "https://www.playstation.com/pt-br/games/dont-starve-console-edition/" }, {name: 'Nintendo', icon: 'nintendo', url: 'https://www.nintendo.com/pt-br/store/products/dont-starve-nintendo-switch-edition-switch/' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -246,6 +284,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [],
     playedOn: ["PS1"],
+    playedOnStores: [],
     recomendadoPor: "felis",
   },
   {
@@ -265,6 +304,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/620/Portal_2/' }, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/portal-2/bt2b17v20d1p' }, {name: 'Nintendo', icon: 'nintendo', url: 'https://www.nintendo.com/us/store/products/portal-2-switch/' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -284,6 +324,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/278360/A_Story_About_My_Uncle/'}],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -302,6 +343,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/400/Portal/'}],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -320,6 +362,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/648350/Jurassic_World_Evolution/'}, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/jurassic-world-evolution/c1ld4244xcnj' }, { name: 'PlayStation', icon: 'playstation', url: 'https://store.playstation.com/pt-br/product/UP2514-CUSA10205_00-JWEVOLUTION00000' }, { name: 'Nintendo', icon: 'nintendo', url: 'https://www.nintendo.com/us/store/products/jurassic-world-evolution-complete-edition-switch/' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -338,6 +381,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [],
     playedOn: ["PS2"],
+    playedOnStores: [],
     recomendadoPor: "felis",
   },
   {
@@ -356,6 +400,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/298110/Far_Cry_4/' }, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/far-cry-4/c0kj40t9qd86' }, { name: 'PlayStation', icon: 'playstation', url: 'https://www.playstation.com/pt-br/games/far-cry-4/' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -375,6 +420,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/389170/Songs_for_a_Hero__Definitive_Edition/' }, { name: 'Nintendo', icon: 'nintendo', url: 'https://www.nintendo.com/pt-br/store/products/songs-for-a-hero-definitive-edition-switch/' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "IranDubs",
   },
   {
@@ -391,26 +437,29 @@ export const GAMES: Game[] = [
     startDate: '2026-08-16',
     endDate: '2026-08-21',
     rating: 15,
-    difficulty: 'muito-dificil',
+    difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/204030/Fable__The_Lost_Chapters/' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
     id: 'punch-club',
     title: "Punch Club",
-    cover: '',
-    releaseDate: '2016-01-01',
+    cover: 'https://howlongtobeat.com/games/Punch_Club_header.jpg?width=250',
+    releaseDate: '2016-01-09',
     status: 'visitado',
     hoursPlayed: 1,
+    howLongToBeat: 13,
     studio: "tinyBuild",
     genres: ["Estratégia", "RPG"],
     startDate: '2026-08-10',
     endDate: '2026-08-10',
     rating: 8,
     difficulty: 'muito-dificil',
-    platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
+    platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/394310/Punch_Club/' }, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/punch-club/bs1v82fltgkj' }, { name: 'PlayStation', icon: 'playstation', url: 'https://store.playstation.com/pt-br/product/UP0097-CUSA05470_00-PUNCHCLUB0000000?scope=sceapp' }, { name: 'Nintendo', icon: 'nintendo', url: 'https://www.nintendo.com/pt-br/store/products/punch-club-switch/' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -445,6 +494,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -464,6 +514,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -481,6 +532,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -499,6 +551,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -516,6 +569,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -534,6 +588,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -551,6 +606,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -568,6 +624,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -603,6 +660,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -621,6 +679,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -639,6 +698,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -658,6 +718,7 @@ export const GAMES: Game[] = [
     isDemo: true,
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -676,6 +737,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -694,6 +756,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -712,6 +775,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -729,6 +793,7 @@ export const GAMES: Game[] = [
     difficulty: 'repetitivo',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -747,6 +812,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -765,6 +831,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "albedoanaroo",
   },
   {
@@ -783,6 +850,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -801,6 +869,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -820,6 +889,8 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
+    isBrazilian: true,
     recomendadoPor: "felis",
   },
   {
@@ -838,6 +909,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -855,6 +927,7 @@ export const GAMES: Game[] = [
     difficulty: 'repetitivo',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -873,6 +946,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -891,6 +965,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "lvittol",
   },
   {
@@ -909,6 +984,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -927,6 +1003,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -944,6 +1021,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -962,6 +1040,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -981,6 +1060,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -999,6 +1079,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1016,6 +1097,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1052,6 +1134,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1087,6 +1170,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1104,6 +1188,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1123,6 +1208,7 @@ export const GAMES: Game[] = [
     isDemo: true,
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1141,6 +1227,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1158,6 +1245,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1175,6 +1263,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1193,6 +1282,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1213,6 +1303,7 @@ export const GAMES: Game[] = [
     isDemo: true,
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1231,6 +1322,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "lvittol",
   },
   {
@@ -1248,6 +1340,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1266,6 +1359,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1283,6 +1377,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1334,6 +1429,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1352,6 +1448,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1387,6 +1484,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1405,6 +1503,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1423,6 +1522,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1441,6 +1541,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1459,6 +1560,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1494,6 +1596,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1511,6 +1614,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1545,6 +1649,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1562,6 +1667,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1635,6 +1741,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1653,6 +1760,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "NewSoudix",
   },
   {
@@ -1671,6 +1779,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "albedoanaroo",
   },
   {
@@ -1688,6 +1797,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "xerlok_",
   },
   {
@@ -1706,6 +1816,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1742,6 +1853,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "detonadark2406",
   },
   {
@@ -1760,6 +1872,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "V1",
   },
   {
@@ -1778,6 +1891,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1796,6 +1910,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1813,6 +1928,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1831,6 +1947,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "Febre",
   },
   {
@@ -1849,6 +1966,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "xerlok_/Um Viajante",
   },
   {
@@ -1867,6 +1985,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1885,6 +2004,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "agathaquadros",
   },
   {
@@ -1903,6 +2023,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1920,6 +2041,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "gaxyll",
   },
   {
@@ -1939,6 +2061,7 @@ export const GAMES: Game[] = [
     difficulty: 'muito-dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1957,6 +2080,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -1974,6 +2098,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2027,6 +2152,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2045,6 +2171,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2063,6 +2190,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2081,6 +2209,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "NewSoudix",
   },
   {
@@ -2099,6 +2228,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "NewSoudix",
   },
   {
@@ -2117,6 +2247,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "NewSoudix",
   },
   {
@@ -2135,6 +2266,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "NewSoudix",
   },
   {
@@ -2152,6 +2284,7 @@ export const GAMES: Game[] = [
     difficulty: 'grinding',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2170,6 +2303,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2240,6 +2374,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2258,6 +2393,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2294,6 +2430,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "silvex0pp",
   },
   {
@@ -2329,6 +2466,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2347,6 +2485,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "zRaFap",
   },
   {
@@ -2383,6 +2522,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2400,6 +2540,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2419,6 +2560,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2436,6 +2578,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "xerlok_",
   },
   {
@@ -2453,6 +2596,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "xerlok_",
   },
   {
@@ -2471,6 +2615,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2490,6 +2635,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "lvittol",
   },
   {
@@ -2508,6 +2654,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2526,6 +2673,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2543,6 +2691,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2561,6 +2710,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2579,6 +2729,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2597,6 +2748,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2615,6 +2767,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2633,6 +2786,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2669,6 +2823,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2687,6 +2842,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2704,6 +2860,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2722,6 +2879,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2741,6 +2899,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "xerlok_",
   },
   {
@@ -2759,6 +2918,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2778,6 +2938,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2797,6 +2958,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2816,6 +2978,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2835,6 +2998,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "xerlok_",
   },
   {
@@ -2854,6 +3018,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2872,6 +3037,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2890,6 +3056,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2908,6 +3075,7 @@ export const GAMES: Game[] = [
     difficulty: 'repetitivo',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2927,6 +3095,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2944,6 +3113,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2962,6 +3132,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2980,6 +3151,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -2998,6 +3170,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "albedoanaroo",
   },
   {
@@ -3016,6 +3189,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3034,6 +3208,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "albedoanaroo",
   },
   {
@@ -3052,6 +3227,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3070,6 +3246,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3088,6 +3265,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3106,6 +3284,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "silvex0pp",
   },
   {
@@ -3123,6 +3302,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3141,6 +3321,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3159,6 +3340,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3176,6 +3358,7 @@ export const GAMES: Game[] = [
     difficulty: 'dificil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3193,6 +3376,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3210,6 +3394,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3227,6 +3412,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3245,6 +3431,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3262,6 +3449,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3280,6 +3468,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3298,6 +3487,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3316,6 +3506,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3334,6 +3525,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3351,6 +3543,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3369,6 +3562,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3387,6 +3581,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3404,6 +3599,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3422,6 +3618,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3439,6 +3636,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3457,6 +3655,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3474,6 +3673,7 @@ export const GAMES: Game[] = [
     difficulty: 'repetitivo',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3491,6 +3691,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3508,6 +3709,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3525,6 +3727,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3543,6 +3746,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3561,6 +3765,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3579,6 +3784,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3596,6 +3802,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3613,6 +3820,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3630,6 +3838,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3649,6 +3858,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3668,6 +3878,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3687,6 +3898,7 @@ export const GAMES: Game[] = [
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3706,6 +3918,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3724,26 +3937,24 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
     id: 'dragon-ball-xenoverse-2',
     title: "Dragon Ball Xenoverse 2",
-    cover: 'https://howlongtobeat.com/games/40860_Dragon_Ball_Xenoverse_2.jpg?width=250',
-    releaseDate: '2016-10-29',
-    status: 'finalizado',
-    hoursPlayed: 11,
-    playMinutes: 40,
-    playSeconds: 10,
-    howLongToBeat: 19,
+    cover: '',
+    releaseDate: '2016-01-01',
+    status: 'jogando',
+    hoursPlayed: 0,
     studio: "Dimps",
     genres: ["Ação", "Aventura", "Luta"],
-    startDate: '2026-09-06',
-    endDate: '2026-09-12',
-    rating: 9,
-    difficulty: 'medio',
-    platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/454650/DRAGON_BALL_XENOVERSE_2/' }, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/dragon-ball-xenoverse-2/bx03760d0qgn' }, { name: 'PlayStation', icon: 'playstation', url: 'https://www.playstation.com/pt-br/games/dragon-ball-xenoverse-2/' }, { name: 'Nintendo', icon: 'nintendo', url: 'https://www.nintendo.com/pt-br/store/products/dragon-ball-xenoverse-2-for-nintendo-switch-switch/' }],
+    startDate: '',
+    endDate: null,
+    rating: 0,
+    platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3761,6 +3972,7 @@ export const GAMES: Game[] = [
     difficulty: 'relaxante',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3778,6 +3990,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3795,6 +4008,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
   {
@@ -3813,6 +4027,7 @@ export const GAMES: Game[] = [
     difficulty: 'medio',
     platforms: [{ name: 'Steam', icon: 'steam', url: '' }, { name: 'Xbox', icon: 'xbox', url: '' }, { name: 'PlayStation', icon: 'playstation', url: '' }, { name: 'Nintendo', icon: 'nintendo', url: '' }],
     playedOn: ["PC"],
+    playedOnStores: ["Steam"],
     recomendadoPor: "felis",
   },
 ];
