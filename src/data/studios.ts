@@ -99,6 +99,7 @@ export const STUDIOS: Studio[] = [
   { name: "Hello Games", logo: "", url: "" },
   { name: "High Voltage Software", logo: "", url: "" },
   { name: "Hinterland Studio", logo: "", url: "" },
+  { name: "Hudson Soft", logo: "https://static.wikitide.net/avidwiki/f/f7/Hudson_Soft_%282000%27s%29.png", url: "" },
   { name: "Indoor Astronaut", logo: "", url: "" },
   { name: "Infinity Ward", logo: "", url: "" },
   { name: "Infuse Studio", logo: "", url: "" },
