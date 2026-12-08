@@ -112,6 +112,7 @@ export const STUDIOS: Studio[] = [
   { name: "Landfall", logo: "", url: "" },
   { name: "Leonard Menchiari", logo: "", url: "" },
   { name: "Licorice", logo: "", url: "" },
+  { name: "Lifeline Games", logo: "https://media.licdn.com/dms/image/v2/D4E0BAQG2G4COPvn7SA/company-logo_200_200/company-logo_200_200/0/1727728239709/lifeline_games_logo?e=2147483647&v=beta&t=E0KEbWq7dfuRPIkfg6RbR7MJeaGk2OZpGLZkEYA96uw", url: "" },
   { name: "Liminal Logic", logo: "", url: "" },
   { name: "Lionhead Studios", logo: "", url: "" },
   { name: "Liquid Pug", logo: "", url: "" },

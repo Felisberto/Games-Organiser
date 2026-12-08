@@ -170,6 +170,26 @@ export const GAMES: Game[] = [
     recomendadoPor: "felis",
   }, */
   {
+    id: 'deer-&-boy',
+    title: "Deer & Boy",
+    cover: 'https://howlongtobeat.com/games/151828_Deer_&_Boy.jpg?width=250',
+    releaseDate: '2026-06-23',
+    status: 'jogando',
+    hoursPlayed: 0,
+    playMinutes: 0,
+    howLongToBeat: 4,
+    studio: "Lifeline Games",
+    genres: ["Adventure", "Platform", "Cinematic", "Atmospheric"],
+    startDate: '2026-12-09',
+    endDate: '',
+    rating: 0,
+    difficulty: 'facil',
+    platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/1803140/Deer_Boy/' }, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/deer-boy/9nh79h1pvq04' }, { name: 'PlayStation', icon: 'playstation', url: 'https://store.playstation.com/pt-br/concept/10013737' }, { name: 'Nintendo', icon: 'nintendo', url: 'https://www.nintendo.com/pt-br/store/products/deer-and-boy-switch/' }],
+    playedOn: ["PC"],
+    playedOnStores: ["Steam"],
+    recomendadoPor: "felis",
+  }
+  {
     id: 'super-bomberman',
     title: "Super Bomberman",
     cover: 'https://howlongtobeat.com/games/9328_Super_Bomberman.jpg?width=250',
