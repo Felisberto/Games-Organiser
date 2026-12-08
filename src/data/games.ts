@@ -188,7 +188,7 @@ export const GAMES: Game[] = [
     playedOn: ["PC"],
     playedOnStores: ["Steam"],
     recomendadoPor: "felis",
-  }
+  },
   {
     id: 'super-bomberman',
     title: "Super Bomberman",
