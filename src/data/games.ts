@@ -182,7 +182,7 @@ export const GAMES: Game[] = [
     genres: ["Adventure", "Platform", "Cinematic", "Atmospheric"],
     startDate: '2026-12-09',
     endDate: '2026-12-10',
-    rating: 0,
+    rating: 8,
     difficulty: 'facil',
     platforms: [{ name: 'Steam', icon: 'steam', url: 'https://store.steampowered.com/app/1803140/Deer_Boy/' }, { name: 'Xbox', icon: 'xbox', url: 'https://www.xbox.com/pt-BR/games/store/deer-boy/9nh79h1pvq04' }, { name: 'PlayStation', icon: 'playstation', url: 'https://store.playstation.com/pt-br/concept/10013737' }, { name: 'Nintendo', icon: 'nintendo', url: 'https://www.nintendo.com/pt-br/store/products/deer-and-boy-switch/' }],
     playedOn: ["PC"],
