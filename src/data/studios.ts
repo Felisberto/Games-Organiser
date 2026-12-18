@@ -36,6 +36,7 @@ export const STUDIOS: Studio[] = [
   { name: "ATLUS", logo: "", url: "" },
   { name: "Avalanche Software", logo: "", url: "" },
   { name: "Avalanche Studios", logo: "", url: "" },
+  { name: "Bandai Namco Aces", logo: "https://images.pcgamingwiki.com/e/e1/Company_-_Project_Aces.png", url: "" },
   { name: "Behaviour Interactive", logo: "", url: "" },
   { name: "Behold Studios", logo: "", url: "" },
   { name: "Bethesda Game Studios", logo: "", url: "" },
