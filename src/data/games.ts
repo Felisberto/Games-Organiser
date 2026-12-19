@@ -174,7 +174,7 @@ export const GAMES: Game[] = [
     title: "Ace Combat 8: Wings of Theve",
     cover: 'https://howlongtobeat.com/games/178943_Ace_Combat_8_Wings_of_Theve.jpg?width=250',
     releaseDate: '2026-10-01',
-    status: 'jogando',
+    status: 'finalizado',
     hoursPlayed: 2,
     playMinutes: 50,
     howLongToBeat: 21,
