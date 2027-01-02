@@ -235,7 +235,7 @@ export const GAMES: Game[] = [
     title: "The Legend of Zelda: Ocarina of Time (1998)",
     cover: 'https://howlongtobeat.com/games/10035_The_Legend_of_Zelda_Ocarina_of_Time.png?width=250',
     releaseDate: '1998-11-21',
-    status: 'jogando',
+    status: 'finalizado',
     hoursPlayed: 12,
     howLongToBeat: 27,
     studio: "Nintendo",
